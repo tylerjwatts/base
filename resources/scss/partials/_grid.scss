@@ -1,0 +1,73 @@
+// Define the breakpoints
+$breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1480px,
+);
+
+// Define the max-width for each breakpoint
+$max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1280px,
+);
+
+.container {
+  width: 100%;
+  padding-right: 20px;
+  padding-left: 20px;
+  margin-right: auto;
+  margin-left: auto;
+  box-sizing: border-box;
+  position: relative;
+
+  @each $breakpoint, $container-max-width in $max-widths {
+    @media (min-width: map-get($breakpoints, $breakpoint)) {
+      max-width: $container-max-width;
+
+      &.inner {
+        max-width: calc($container-max-width / 10 * 9);
+      }
+    }
+  }
+}
+
+.container-large {
+  @extend .container;
+
+  padding-left: 40px;
+  padding-right: 40px;
+
+  @each $breakpoint, $container-max-width in $max-widths {
+    @media (min-width: map-get($breakpoints, $breakpoint)) {
+      max-width: $container-max-width + 250;
+    }
+  }
+
+  @include mobile {
+    padding: 0 20px !important;
+  }
+}
+
+.container-wide {
+  padding: 0 40px;
+  position: relative;
+  box-sizing: border-box;
+  max-width: 1860px;
+  margin: 0 auto;
+
+  @include mobile {
+    padding: 0 20px;
+  }
+}
+
+.container--narrow {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}

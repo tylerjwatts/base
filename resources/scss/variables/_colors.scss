@@ -1,0 +1,15 @@
+$colors: (
+  "placeholder": "#8B97A2",
+  "primary": "#E31522",
+  "secondary": "#24303B",
+  "secondary-light": "#384E5B",
+  "light": "#FFFFFF",
+  "light-grey": "#F2F2F2",
+  "dark": "#000000",
+);
+
+:root {
+  @each $color, $value in $colors {
+    --color-#{$color}: #{$value};
+  }
+}

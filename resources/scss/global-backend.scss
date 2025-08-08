@@ -1,0 +1,15 @@
+@import "./variables/colors";
+@import "./mixins/mixins";
+
+html :where(.wp-block) {
+  max-width: 85% !important;
+}
+
+.edit-post-visual-editor {
+  .acf-block-component {
+    main {
+      padding: 3rem 0 0;
+      box-sizing: border-box;
+    }
+  }
+}
